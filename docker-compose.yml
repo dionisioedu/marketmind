@@ -1,0 +1,34 @@
+version: "3.9"
+
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - MARKETMIND_ENV=local
+      - MARKETMIND_LOG_LEVEL=INFO
+      - OLLAMA_BASE_URL=http://ollama:11434
+      - OLLAMA_MODEL=llama3.2:3b
+      - OLLAMA_TIMEOUT_SECONDS=120
+      - MODEL_PATH=models/baseline.pkl
+      - REPORTS_DIR=reports
+      - API_HOST=0.0.0.0
+      - API_PORT=8000
+    volumes:
+      - ./models:/app/models
+      - ./reports:/app/reports
+    depends_on:
+      - ollama
+
+  ollama:
+    image: ollama/ollama:latest
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    profiles:
+      - llm  # Only start with: docker compose --profile llm up
+
+volumes:
+  ollama_data:

@@ -1,0 +1,55 @@
+# Build artifacts
+cpp/build/
+*.o
+*.obj
+*.exe
+*.out
+*.a
+*.so
+*.dylib
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+.venv/
+venv/
+*.egg
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Environment
+.env
+
+# Data (large files)
+data/raw/*
+data/synthetic/*
+data/processed/*
+!data/raw/.gitkeep
+!data/synthetic/.gitkeep
+!data/processed/.gitkeep
+
+# Models (binary)
+models/*
+!models/.gitkeep
+
+# Reports (generated, keep directory structure)
+reports/*
+!reports/.gitkeep
+!reports/examples/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Python virtual envs
+.python-version
+
+# uv
+uv.lock
